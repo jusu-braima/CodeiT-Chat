@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeiT Innovate Hub-SL Chat Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h1>CodeiT Chat</h1>
+          <p>Innovate Hub-Sierra Leone</p>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <label for="currentUser">Logged in as</label>
+        <select id="currentUser"></select>
+      </div>
+
+      <section class="panel">
+        <h2>Channels</h2>
+        <button class="room active" data-room="General"># General</button>
+        <button class="room" data-room="Training"># Training</button>
+        <button class="room" data-room="Projects"># Projects</button>
+        <button class="room" data-room="Announcements"># Announcements</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>Staff</h2>
+          <span id="staffCount"></span>
+        </div>
+        <div id="staffList" class="staff-list"></div>
+      </section>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div>
+          <h2 id="chatTitle"># General</h2>
+          <p id="chatSubtitle">Public organisation discussion room</p>
+        </div>
+        <button id="clearChat" class="danger">Clear Current Chat</button>
+      </header>
+
+      <section class="staff-form-card">
+        <h3>Add Staff Member</h3>
+        <div class="staff-form">
+          <input id="staffName" type="text" placeholder="Full name e.g. Edward Philip" />
+          <input id="staffRole" type="text" placeholder="Role e.g. M&E Officer" />
+          <button id="addStaff">Add Staff</button>
+        </div>
+        <small>Added staff members can log in from the dropdown and send direct messages.</small>
+      </section>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="messageForm" class="message-form">
+        <input id="messageInput" type="text" placeholder="Type your message..." autocomplete="off" required />
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

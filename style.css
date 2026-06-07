@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #06283d, #1363df);
+  color: #18212f;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  min-height: 100vh;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: #f5f8fc;
+}
+
+.sidebar {
+  background: #071c2f;
+  color: #fff;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #47b5ff;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #071c2f;
+}
+
+.brand h1 {
+  font-size: 22px;
+}
+
+.brand p {
+  font-size: 12px;
+  color: #bcd8ef;
+}
+
+.profile-card,
+.panel {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 15px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.profile-card label,
+.panel h2 {
+  display: block;
+  font-size: 13px;
+  color: #dff6ff;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.profile-card select,
+.staff-form input,
+.message-form input {
+  width: 100%;
+  border: 1px solid #d8e3ef;
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+}
+
+.room,
+.staff-person {
+  width: 100%;
+  text-align: left;
+  display: block;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  background: transparent;
+  color: #e8f4ff;
+  cursor: pointer;
+}
+
+.room:hover,
+.staff-person:hover,
+.room.active,
+.staff-person.active {
+  background: #1363df;
+}
+
+.staff-person span {
+  display: block;
+  font-size: 12px;
+  color: #cde9ff;
+  margin-top: 3px;
+}
+
+.panel-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#staffCount {
+  font-size: 12px;
+  color: #9ee8ff;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-header {
+  padding: 22px 28px;
+  background: #fff;
+  border-bottom: 1px solid #e1e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.chat-header h2 {
+  color: #06283d;
+  margin-bottom: 5px;
+}
+
+.chat-header p {
+  color: #667085;
+  font-size: 14px;
+}
+
+.danger {
+  border: 0;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.staff-form-card {
+  background: #ffffff;
+  margin: 20px 28px 0;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #e1e8f0;
+}
+
+.staff-form-card h3 {
+  color: #06283d;
+  margin-bottom: 10px;
+}
+
+.staff-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.staff-form button,
+.message-form button {
+  border: 0;
+  background: #1363df;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.staff-form-card small {
+  color: #667085;
+}
+
+.messages {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 72%;
+  margin-bottom: 14px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e1e8f0;
+}
+
+.message.mine {
+  margin-left: auto;
+  background: #dff6ff;
+  border-color: #b9efff;
+}
+
+.message .meta {
+  font-size: 12px;
+  color: #667085;
+  margin-bottom: 6px;
+}
+
+.message p {
+  line-height: 1.45;
+}
+
+.empty-state {
+  text-align: center;
+  color: #667085;
+  margin-top: 60px;
+}
+
+.message-form {
+  display: flex;
+  gap: 10px;
+  padding: 18px 28px;
+  background: #fff;
+  border-top: 1px solid #e1e8f0;
+}
+
+.message-form input {
+  flex: 1;
+}
+
+@media (max-width: 850px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+  }
+
+  .chat-header,
+  .message-form,
+  .staff-form {
+    flex-direction: column;
+  }
+
+  .staff-form {
+    grid-template-columns: 1fr;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+}
